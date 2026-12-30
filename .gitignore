@@ -1,0 +1,27 @@
+# Sensitive configuration
+config.php
+
+# Debug & development files
+debug_db.php
+debug_follow.log
+setup_db.php
+api/follow_handler_debug.php
+
+# User-uploaded content (large binary files, private data)
+uploads/avatars/*
+uploads/banners/*
+uploads/media/*
+uploads/thumbnails/*
+
+# Keep the upload folder structure
+!uploads/avatars/.gitkeep
+!uploads/banners/.gitkeep
+!uploads/media/.gitkeep
+!uploads/thumbnails/.gitkeep
+
+# Composer dependencies (vendor)
+lib/vendor/
+
+# OS files
+.DS_Store
+Thumbs.db
