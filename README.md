@@ -178,7 +178,7 @@ These accounts are included in `postify_db.sql`:
 | Administrator | justinboakye1@gmail.com | `password123` |
 | Administrator | justinboakye3@gmail.com | `password123` |
 | Creator | TRAINING@IPMCGHANA.COM | `password123` |
-| Viewer | justinboakye4@gmail.com | `password123` |
+| Viewer | justinboakye4@gmail.com | `password123` 
 
 > Passwords are bcrypt-hashed in the database. Change them after setup.
 
