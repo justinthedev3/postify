@@ -180,7 +180,7 @@ These accounts are included in `postify_db.sql`:
 | Creator | TRAINING@IPMCGHANA.COM | `password123` |
 | Viewer | justinboakye4@gmail.com | `password123` 
 
-> Passwords are 
+> Passwords 
 ---
 
 ## Files Not Included in This Repository
