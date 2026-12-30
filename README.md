@@ -1,147 +1,175 @@
 # Postify
 
-A content-sharing web platform where users can upload, discover, and interact with videos, images, and posts across categories like Gaming, Music, Movies, Education, and more.
+Postify is a full-stack content-sharing web platform where users can upload, discover, and interact with videos, images, and posts across categories like Gaming, Music, Movies, Education, Technology, and Lifestyle. Built with **PHP, MySQL, HTML, CSS, and JavaScript**, it gives creators a space to share content, grow a following, and engage with their audience — while giving viewers a personalised feed, real-time notifications, and direct messaging.
 
-Built as a final year project using PHP, MySQL, and vanilla JavaScript — running on a XAMPP stack.
-
----
-
-## Live Demo
-
-A hosted version of Postify is available at:
-
-> **[https://postify.infinityfreeapp.com](https://postify.infinityfreeapp.com)**
-
-> ⚠️ **Upload limit on the live demo is 10 MB** (free hosting restriction).
-> If you set up the project locally with XAMPP, the upload limit is **300 MB** (configured in `.htaccess`) and can be adjusted to any size you need.
+> **Live Demo:** _(https://postify.infinityfreeapp.com)_
+> ⚠️ Upload limit on the live demo is **10 MB** (free hosting restriction). Running locally with XAMPP raises this to **300 MB**.
 
 ---
 
 ## Features
 
-- **Three user roles** — Viewer, Creator, Administrator
-- **Content upload** — Videos, Images, and text Posts
-- **Category browsing** — Gaming, Music, Movies, Education, Technology, Lifestyle
-- **Trending & Explore** pages
-- **Playlists & Collections** — Creators can organise content into playlists
-- **Likes & Dislikes** on content and comments
-- **Threaded comments**
-- **Follow system** — Follow creators and get notified of new uploads
-- **Real-time notifications** — Likes, comments, follows, messages, new uploads
-- **Direct messaging** between users
-- **Search** — Live search with dropdown results
-- **Creator Dashboard** — Analytics, manage uploads, manage playlists
-- **Admin Panel** — Manage users, content, categories, and generate reports (PDF/Excel)
-- **Dark / Light mode**
-- **Responsive design**
+- **Homepage & Discovery**
+  - Responsive sidebar navigation (collapses to hamburger menu on mobile)
+  - Latest content feed loaded dynamically from MySQL
+  - Trending page ranked by views and engagement
+  - Explore page for browsing all content
+  - Live search with instant dropdown results
+- **Content & Categories**
+  - Browse by category — Gaming, Music, Movies, Education, Technology, Lifestyle
+  - Watch videos, view images, and read text posts on a dedicated watch page
+  - Like / Dislike toggle on content and comments
+  - Threaded comments with nested replies
+  - Report content for admin review
+- **Playlists & Collections**
+  - Creators can organise content into Playlists or Collections
+  - Public playlist browsing page
+  - Manage playlist items and order from the Creator Dashboard
+- **User Accounts & Roles**
+  - Three roles — **Viewer**, **Creator**, **Administrator**
+  - Registration and login backed by PHP sessions and `password_hash()` / `password_verify()`
+  - Profile customisation — avatar, banner image, and bio
+  - Follow / Unfollow creators
+- **Real-Time Notifications**
+  - Bell icon with unread count, polling for new events
+  - Notification types — likes, comments, follows, new uploads, and messages
+  - Click-through redirect to the relevant content
+- **Direct Messaging**
+  - User-to-user messaging with unread message badge
+  - Conversation view per user
+- **Creator Dashboard**
+  - Upload videos, images, and text posts with thumbnail support
+  - Analytics overview — views, likes, followers
+  - Manage and edit uploaded content
+  - Create and manage playlists
+- **Admin Panel**
+  - Manage all users, content, and categories
+  - Review and resolve reported content
+  - Generate reports exported as **PDF** (TCPDF) or **Excel** (PhpSpreadsheet)
+- **UI & Experience**
+  - Dark / Light mode toggle (persisted via localStorage)
+  - Page loader animation
+  - Back-to-top button
+  - Fully responsive design
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Backend | PHP 8.2 |
-| Database | MySQL / MariaDB (via phpMyAdmin) |
-| Frontend | HTML, CSS, Vanilla JavaScript |
-| PDF Reports | TCPDF |
-| Excel Reports | PhpSpreadsheet (via Composer) |
-| Server | Apache (XAMPP) |
+- **Frontend:** HTML5, CSS3 (Flexbox & Grid, responsive breakpoints), Vanilla JavaScript (`fetch` API), Font Awesome, Chart.js
+- **Backend:** PHP 8.2 (MySQLi, session management)
+- **Database:** MySQL / MariaDB
+- **PDF Reports:** TCPDF
+- **Excel Reports:** PhpSpreadsheet (via Composer)
+- **Local Server:** XAMPP (Apache + MySQL)
 
 ---
 
 ## Project Structure
 
-```
+```text
 postify/
-├── admin/          # Admin panel pages
-├── api/            # AJAX/API handlers
-├── assets/         # CSS, JS, images
-├── creator/        # Creator dashboard & upload pages
-├── includes/       # Reusable PHP components (cards)
-├── lib/            # Third-party libraries (tcpdf, vendor)
-├── uploads/        # User-uploaded files (avatars, media, thumbnails, banners)
-├── config.php      # Database config (NOT in repo — see config.example.php)
-├── postify_db.sql  # Full database schema + seed data
-└── ...             # Page files (index, login, register, watch, etc.)
+├── index.php
+├── trending.php
+├── explore.php
+├── watch.php
+├── search.php
+├── login.php
+├── register.php
+├── logout.php
+├── profile.php
+├── creator_page.php
+├── messages.php
+├── notification_redirect.php
+├── playlist.php
+├── browse_playlists.php
+├── gaming.php
+├── music.php
+├── movies.php
+├── postify_db.sql
+├── composer.json
+├── config.example.php
+├── .htaccess
+├── admin/
+│   ├── dashboard.php
+│   ├── manage_users.php
+│   ├── manage_content.php
+│   ├── manage_categories.php
+│   ├── generate_report.php
+│   ├── login.php
+│   ├── logout.php
+│   ├── register.php
+│   └── admin_auth.php
+├── api/
+│   ├── comment_handler.php
+│   ├── creator_content_handler.php
+│   ├── follow_handler.php
+│   ├── like_handler.php
+│   ├── messaging_handler.php
+│   ├── notification_handler.php
+│   ├── playlist_handler.php
+│   ├── report_handler.php
+│   └── search_handler.php
+├── creator/
+│   ├── dashboard.php
+│   ├── upload.php
+│   ├── edit_content.php
+│   ├── manage_my_content.php
+│   ├── create_playlist.php
+│   ├── edit_playlist.php
+│   ├── manage_playlists.php
+│   └── manage_playlist_items.php
+├── includes/
+│   ├── content_card.php
+│   └── playlist_card.php
+├── assets/
+│   ├── css/style.css
+│   ├── js/
+│   └── images/
+├── lib/
+│   ├── tcpdf/
+│   └── vendor/
+└── uploads/
+    ├── avatars/
+    ├── banners/
+    ├── media/
+    └── thumbnails/
 ```
 
 ---
 
-## Local Setup (XAMPP)
+## Local Installation (XAMPP)
 
-### Requirements
+1. **Clone the repository** into your XAMPP `htdocs` folder:
+   ```bash
+   cd C:/xampp/htdocs
+   git clone https://github.com/justinthedev3/postify.git
+   ```
+2. **Start Apache and MySQL** in the XAMPP Control Panel.
+3. **Import the database:**
+   - Open `http://localhost/phpmyadmin`
+   - Create a new database named **`postify_db`**
+   - Select `postify_db`, click **Import**, choose `postify_db.sql`, and click **Go**
+   - This creates all tables and imports seed data including demo accounts
+4. **Configure database credentials:**
+   - Copy `config.example.php` and rename the copy to `config.php`
+   - Update the credentials if needed (default XAMPP values are already set):
+     ```php
+     define('DB_HOST', 'localhost');
+     define('DB_USER', 'root');   // default XAMPP username
+     define('DB_PASS', '');       // default XAMPP password (empty)
+     define('DB_NAME', 'postify_db');
+     ```
+5. **Check upload folder permissions:**
+   - Ensure `uploads/` and its subfolders (`avatars/`, `banners/`, `media/`, `thumbnails/`) are writable by your web server
+6. **Run the app:**
+   - Visit `http://localhost/postify/` in your browser
 
-- [XAMPP](https://www.apachefriends.org/) with Apache and MySQL running
-- PHP 8.0+
-- Composer (optional — `lib/vendor/` is included, but needed if you reinstall dependencies)
-
----
-
-### Step 1 — Clone the repository
-
-```bash
-git clone https://github.com/justinthedev3/postify.git
-```
-
-Place the `postify` folder inside your XAMPP `htdocs` directory:
-
-```
-C:\xampp\htdocs\postify\
-```
-
----
-
-### Step 2 — Create the database
-
-1. Open your browser and go to `http://localhost/phpmyadmin`
-2. Click **New** and create a database named `postify_db`
-3. Select `postify_db`, click the **Import** tab
-4. Click **Choose File**, select `postify_db.sql` from the project root
-5. Click **Go** — this will create all tables and import the seed data
+> **Upload size:** The `.htaccess` file sets the limit to **300 MB**. If Apache isn't reading it, open `C:\xampp\apache\conf\httpd.conf`, find the `<Directory "C:/xampp/htdocs">` block, and set `AllowOverride All`.
 
 ---
 
-### Step 3 — Configure the database connection
-
-1. Copy `config.example.php` and rename the copy to `config.php`
-2. Open `config.php` and update the credentials if needed:
-
-```php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');   // default XAMPP username
-define('DB_PASS', '');       // default XAMPP password (empty)
-define('DB_NAME', 'postify_db');
-```
-
-> Default XAMPP credentials are already set in the example — you likely won't need to change anything.
-
----
-
-### Step 4 — Run the project
-
-Open your browser and go to:
-
-```
-http://localhost/postify/
-```
-
----
-
-### Upload Size
-
-The `.htaccess` file already sets the upload limit to **300 MB**:
-
-```
-php_value upload_max_filesize 300M
-php_value post_max_size 300M
-```
-
-If Apache is not reading `.htaccess` overrides, open `C:\xampp\apache\conf\httpd.conf`, find the `<Directory "C:/xampp/htdocs">` block, and make sure `AllowOverride All` is set.
-
----
-
-## Demo Accounts (from seed data)
+## Demo Accounts
 
 These accounts are included in `postify_db.sql`:
 
@@ -152,13 +180,11 @@ These accounts are included in `postify_db.sql`:
 | Creator | TRAINING@IPMCGHANA.COM | `password123` |
 | Viewer | justinboakye4@gmail.com | `password123` |
 
-> Passwords are bcrypt-hashed in the database. The plaintext passwords above are for local testing only — change them after setup.
+> Passwords are bcrypt-hashed in the database. Change them after setup.
 
 ---
 
-## Files NOT Included in This Repository
-
-The following are excluded via `.gitignore` for security or size reasons:
+## Files Not Included in This Repository
 
 | Path | Reason |
 |---|---|
@@ -167,28 +193,12 @@ The following are excluded via `.gitignore` for security or size reasons:
 | `uploads/banners/*` | User-uploaded private files |
 | `uploads/media/*` | Large video/image files |
 | `uploads/thumbnails/*` | Generated thumbnails |
-| `lib/vendor/` | Composer dependencies (run `composer install` to restore) |
-| `debug_db.php` | Development debug tool |
-| `setup_db.php` | One-time setup script |
-| `debug_follow.log` | Development log file |
-| `api/follow_handler_debug.php` | Development debug handler |
+| `lib/vendor/` | Composer dependencies — run `composer install` to restore |
 
 > The `uploads/` folder structure is preserved via `.gitkeep` files so the app works immediately after cloning.
 
 ---
 
-## Restoring Composer Dependencies
-
-If `lib/vendor/` is missing, run from the project root:
-
-```bash
-composer install
-```
-
-This installs PhpSpreadsheet (used for Excel report exports in the admin panel).
-
----
-
 ## License
 
-This project was developed as a final year academic project. Feel free to use it as a reference or learning resource.
+This project was created for educational and portfolio purposes.
